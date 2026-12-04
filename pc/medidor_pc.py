@@ -269,6 +269,7 @@ def main():
     a = p.parse_args()
     script_url = leer_script_url()
     print("Medidor de Señal · UTN FRT · Comunicación")
+    print("Autores: Benjamín Guardia Molina · Gonzalo Matías Bringas")
     print("Planilla: " + ("conectada" if script_url else "no configurada (modo demo: solo CSV local)"))
     for i in range(a.repetir):
         if a.repetir > 1:

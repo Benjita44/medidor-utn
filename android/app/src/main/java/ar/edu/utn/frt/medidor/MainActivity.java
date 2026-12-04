@@ -1388,6 +1388,11 @@ public class MainActivity extends Activity {
         eyebrow.setTypeface(Typeface.MONOSPACE, Typeface.BOLD); eyebrow.setLetterSpacing(0.08f);
         raiz.addView(eyebrow);
         raiz.addView(texto("Medidor de Señal", 28, tema.fg, true));
+        TextView autores = texto("Benjamín Guardia Molina · Gonzalo Matías Bringas", 12, tema.muted, false);
+        autores.setTypeface(Typeface.MONOSPACE, Typeface.NORMAL);
+        LinearLayout.LayoutParams lpAut = new LinearLayout.LayoutParams(-1, -2);
+        lpAut.topMargin = dp(2);
+        raiz.addView(autores, lpAut);
 
         // Selector de tema: Sistema | Claro | Oscuro
         LinearLayout filaTema = new LinearLayout(this);

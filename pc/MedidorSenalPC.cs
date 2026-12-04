@@ -538,6 +538,7 @@ namespace MedidorSenalUTN
         private FlowLayoutPanel navFlow;
         private Label lblBadge;
         private Label lblTitle;
+        private Label lblAutores;
         private Button btnTabMedidor;
         private Button btnTabStats;
         private Button btnTema;
@@ -670,7 +671,7 @@ namespace MedidorSenalUTN
         private void ConstruirUI()
         {
             // Cabecera fija superior
-            headerPanel = new Panel { Dock = DockStyle.Top, Height = 74, Padding = new Padding(20, 10, 20, 0) };
+            headerPanel = new Panel { Dock = DockStyle.Top, Height = 90, Padding = new Padding(20, 10, 20, 0) };
 
             var headerLine = new Panel { Dock = DockStyle.Bottom, Height = 1 };
             panelsLine.Add(headerLine);
@@ -686,7 +687,7 @@ namespace MedidorSenalUTN
             headerGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             headerGrid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
 
-            titleBox = new Panel { Dock = DockStyle.Fill, Height = 54, Margin = new Padding(0) };
+            titleBox = new Panel { Dock = DockStyle.Fill, Height = 70, Margin = new Padding(0) };
             lblBadge = new Label
             {
                 Text = "UTN FRT · COMUNICACIÓN · TELEMETRÍA DE ESCRITORIO",
@@ -699,10 +700,18 @@ namespace MedidorSenalUTN
                 Text = "Medidor de Señal — Windows",
                 Font = new Font("Segoe UI", 17f, FontStyle.Bold),
                 AutoSize = true,
-                Location = new Point(-2, 20)
+                Location = new Point(-2, 18)
+            };
+            lblAutores = new Label
+            {
+                Text = "Benjamín Guardia Molina · Gonzalo Matías Bringas",
+                Font = new Font("Consolas", 8.5f, FontStyle.Regular),
+                AutoSize = true,
+                Location = new Point(0, 50)
             };
             titleBox.Controls.Add(lblBadge);
             titleBox.Controls.Add(lblTitle);
+            titleBox.Controls.Add(lblAutores);
 
             navFlow = new FlowLayoutPanel
             {
@@ -1077,7 +1086,7 @@ namespace MedidorSenalUTN
                         navFlow.Margin = new Padding(0, 4, 0, 8);
                         headerGrid.Controls.Add(titleBox, 0, 0);
                         headerGrid.Controls.Add(navFlow, 0, 1);
-                        headerPanel.Height = 112;
+                        headerPanel.Height = 128;
                     }
                     else
                     {
@@ -1087,10 +1096,10 @@ namespace MedidorSenalUTN
                         headerGrid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
                         headerGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
                         navFlow.Anchor = AnchorStyles.Right;
-                        navFlow.Margin = new Padding(8, 10, 0, 0);
+                        navFlow.Margin = new Padding(8, 16, 0, 0);
                         headerGrid.Controls.Add(titleBox, 0, 0);
                         headerGrid.Controls.Add(navFlow, 1, 0);
-                        headerPanel.Height = 74;
+                        headerPanel.Height = 90;
                     }
                     headerGrid.ResumeLayout(true);
                 }
@@ -1307,6 +1316,7 @@ namespace MedidorSenalUTN
 
             lblBadge.ForeColor = tema.Accent;
             lblTitle.ForeColor = tema.Fg;
+            if (lblAutores != null) lblAutores.ForeColor = tema.Muted;
 
             foreach (var p in tarjetasThemed) { p.BackColor = tema.Surface; p.Invalidate(); }
             foreach (var p in panelsSurface) p.BackColor = tema.Surface;
@@ -2257,6 +2267,7 @@ namespace MedidorSenalUTN
 
             string scriptUrl = LeerScriptUrlInicial();
             Console.WriteLine("Medidor de Señal · UTN FRT · Comunicación (Modo Consola)");
+            Console.WriteLine("Autores: Benjamín Guardia Molina · Gonzalo Matías Bringas");
             for (int r = 0; r < repetir; r++)
             {
                 var fila = new Dictionary<string, object>();

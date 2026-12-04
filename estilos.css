@@ -136,9 +136,22 @@ header.top {
 
 .top-brand {
   display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.top-brand-row {
+  display: flex;
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
+}
+
+.top-authors {
+  margin: 0;
+  font: 600 0.78rem/1.3 var(--font-mono);
+  color: var(--muted);
+  letter-spacing: 0.01em;
 }
 
 .inst-badge {
